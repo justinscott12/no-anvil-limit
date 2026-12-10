@@ -20,7 +20,11 @@
         ]
     },
     "mixins": [
-        "no-anvil-limit.mixins.json"
+        "no-anvil-limit.mixins.json",
+        {
+            "config": "no-anvil-limit.client.mixins.json",
+            "environment": "client"
+        }
     ],
     "depends": {
         "fabricloader": ">=${loader_version}",
