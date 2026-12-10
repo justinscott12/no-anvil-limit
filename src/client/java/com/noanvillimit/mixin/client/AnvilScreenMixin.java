@@ -15,6 +15,7 @@ public class AnvilScreenMixin {
     @ModifyConstant(method = "extractLabels", constant = @Constant(intValue = 40))
     private int removeTooExpensiveLabel(int cap) {
         AnvilScreen screen = (AnvilScreen) (Object) this;
-        return screen.getMenu().getSlot(0).getItem().getCount() > 1 ? cap : Integer.MAX_VALUE;
+        // Same ceiling as AnvilMenuMixin: costs are synced as 16-bit values.
+        return screen.getMenu().getSlot(0).getItem().getCount() > 1 ? cap : Short.MAX_VALUE;
     }
 }

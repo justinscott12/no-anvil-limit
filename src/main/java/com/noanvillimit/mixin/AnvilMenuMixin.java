@@ -20,6 +20,8 @@ public class AnvilMenuMixin {
     @ModifyConstant(method = "createResult", constant = @Constant(intValue = 40, ordinal = 2))
     private int removeTooExpensiveCap(int cap) {
         AnvilMenu menu = (AnvilMenu) (Object) this;
-        return menu.getSlot(0).getItem().getCount() > 1 ? cap : Integer.MAX_VALUE;
+        // The cost is synced to the client as a 16-bit value, so anything above
+        // Short.MAX_VALUE would wrap and show a bogus price; keep that as "too expensive".
+        return menu.getSlot(0).getItem().getCount() > 1 ? cap : Short.MAX_VALUE;
     }
 }
